@@ -1,0 +1,107 @@
+body::after {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.2;
+
+  animation: estrelas 80s linear infinite;
+
+  z-index: -2;
+}
+
+@keyframes estrelas {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-400px, -400px); }
+}
+
+/* camada espacial */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  background: radial-gradient(circle at center, #3a3a3a, #0a0a0a 80%);
+  
+  z-index: -2;
+}
+
+/* textura de estrelas */
+body::after {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  
+  animation: estrelas 60s linear infinite;
+  opacity: 0.3;
+  
+  z-index: -1;
+}
+
+@keyframes estrelas {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-500px, -500px); }
+}
+
+@keyframes neblina {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-300px, -300px); }
+}
+
+/* cenário 3D */
+.scene {
+  perspective: 800px;
+  width: 100vw;
+  height: 100vh;
+}
+
+.camera {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: voar 15s linear infinite;
+}
+
+@keyframes voar {
+  from {
+    transform: translateZ(0px);
+  }
+  to {
+    transform: translateZ(1500px);
+  }
+}
+
+/* espaço */
+#space {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* texto */
+.word {
+  position: absolute;
+  color: #00ff88;
+  font-size: 2rem;
+  text-shadow: 0 0 10px #00ff88;
+  white-space: nowrap;
+}
+
+/* movimento da "câmera" */
+@keyframes move {
+  from {
+    transform: translateZ(0px);
+  }
+  to {
+    transform: translateZ(400px);
+  }
+}
